@@ -1,0 +1,22 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+public class FileReadScanner {
+    public static void main(String[] args) {
+        File file = new File("input.txt");
+        try (Scanner scanner = new Scanner(file)) {
+            // Reading line by line
+            while (scanner.hasNextLine()) 
+                {
+                ///   more details on hasNextLine()
+                String line = scanner.nextLine();
+                System.out.println(line);
+            }
+            // Alternatively, read tokens (e.g., integers)
+            // scanner.useDelimiter(",");
+        } catch (FileNotFoundException e) {
+            System.out.println("File not found: " + e.getMessage());
+        }
+    }
+}
